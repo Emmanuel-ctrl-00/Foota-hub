@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Footahub — Football Talent Platform</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">Footahub ⚽</div>
+  <div class="navlinks">
+    <a href="#players">Players</a><a href="#opportunities">Opportunities</a><a href="#scouts">For Scouts</a>
+  </div>
+  <button class="btn primary" onclick="openModal('register')">Create Profile</button>
+</nav>
+
+<header class="hero">
+  <div>
+    <span class="badge">BUILT FOR EMERGING FOOTBALL TALENT</span>
+    <h1>Your talent deserves to be seen.</h1>
+    <p>Create a professional football profile, showcase your match highlights and connect with scouts, academies and clubs.</p>
+    <div class="actions">
+      <button class="btn primary" onclick="openModal('register')">Create Player Profile</button>
+      <a class="btn outline" href="#players">Discover Players</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="player-mini"><div class="avatar">⚽</div><div><b>Brian Kamau</b><br><small style="color:#b9c9c1">RW • Nairobi • U19</small></div></div>
+    <div style="margin-top:20px"><b>Player Highlights</b><p style="color:#b9c9c1;font-size:13px">2026 Season • XYZ Academy</p></div>
+    <div class="mini-stats"><div class="stat"><b>18</b><small>Matches</small></div><div class="stat"><b>9</b><small>Goals</small></div><div class="stat"><b>7</b><small>Assists</small></div></div>
+  </div>
+</header>
+
+<section class="section" id="players">
+  <div class="section-head"><div><h2>Discover Players</h2><p class="muted">Find emerging talent by position and location.</p></div></div>
+  <div class="filters">
+    <input id="search" placeholder="Search player or academy..." oninput="filterPlayers()">
+    <select id="pos" onchange="filterPlayers()"><option value="">All positions</option><option>Goalkeeper</option><option>Defender</option><option>Midfielder</option><option>Forward</option></select>
+    <select id="location" onchange="filterPlayers()"><option value="">All locations</option><option>Nairobi</option><option>Nakuru</option><option>Mombasa</option></select>
+    <select id="age" onchange="filterPlayers()"><option value="">Any age</option><option>U15</option><option>U18</option><option>U21</option></select>
+    <button class="btn primary" onclick="filterPlayers()">Search</button>
+  </div>
+  <div class="grid" id="playerGrid">
+    <article class="card player-card" data-name="Brian Kamau" data-pos="Forward" data-location="Nairobi" data-age="U19">
+      <div class="cover"><div class="profile-row"><div class="avatar big">BK</div></div></div>
+      <div class="card-body"><span class="position">RW / LW</span><h3>Chuny Aguer</h3><p class="meta">Nairobi • Golden Brothers • U23</p><div class="tags"><span class="tag">Pace</span><span class="tag">1v1</span><span class="tag">Crossing</span></div><div class="card-actions"><button class="btn outline" onclick="openProfile('Chuny Aguer')">View Profile</button><button class="btn primary" onclick="openModal('contact')">Contact</button></div></div>
+    </article>
+    <article class="card player-card" data-name="Daniel Otieno" data-pos="Midfielder" data-location="Nakuru" data-age="U18">
+      <div class="cover"><div class="profile-row"><div class="avatar big">EM</div></div></div>
+      <div class="card-body"><span class="position">CM / CDM</span><h3>Emmanuel Mutai</h3><p class="meta">Kajiado • New Valley FC • U23</p><div class="tags"><span class="tag">Passing</span><span class="tag">Vision</span><span class="tag">Tackling</span></div><div class="card-actions"><button class="btn outline" onclick="openProfile('Emmanuel Mutai')">View Profile</button><button class="btn primary" onclick="openModal('contact')">Contact</button></div></div>
+    </article>
+    <article class="card player-card" data-name="Kevin Mwangi" data-pos="Goalkeeper" data-location="Nairobi" data-age="U21">
+      <div class="cover"><div class="profile-row"><div class="avatar big">KM</div></div></div>
+      <div class="card-body"><span class="position">GK</span><h3>Kevin Mwangi</h3><p class="meta">Nairobi • City Academy • U21</p><div class="tags"><span class="tag">Reflexes</span><span class="tag">1v1</span><span class="tag">Distribution</span></div><div class="card-actions"><button class="btn outline" onclick="openProfile('Kevin Mwangi')">View Profile</button><button class="btn primary" onclick="openModal('contact')">Contact</button></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="section" style="background:#eef4f0">
+  <div class="section-head"><div><h2>Featured Highlight</h2><p class="muted">Players can showcase match footage alongside their football CV.</p></div></div>
+  <div class="card">
+    <div class="video"><div class="play" onclick="alert('Prototype: connect this button to your video player or cloud storage.')">▶</div></div>
+    <div style="padding:18px"><h3>Brian Kamau — 2026 Match Highlights</h3><p class="muted">Right winger • XYZ Academy • Nairobi</p></div>
+  </div>
+</section>
+
+<section class="section" id="opportunities">
+  <div class="section-head"><div><h2>Opportunities</h2><p class="muted">Trials, camps and football opportunities.</p></div><button class="btn outline" onclick="openModal('opportunity')">Post Opportunity</button></div>
+  <div class="opps">
+    <div class="opp"><small>TRIAL • NAIROBI</small><h3>U18 Academy Trials</h3><p class="muted">Open trials for attacking and midfield players.</p><button class="btn primary" onclick="openModal('apply')">View Opportunity</button></div>
+    <div class="opp"><small>CAMP • NAKURU</small><h3>Elite Development Camp</h3><p class="muted">Three-day development camp for emerging players.</p><button class="btn primary" onclick="openModal('apply')">View Opportunity</button></div>
+    <div class="opp"><small>SCOUTING • KENYA</small><h3>Regional Talent Search</h3><p class="muted">Scouts looking for U15–U21 players.</p><button class="btn primary" onclick="openModal('apply')">View Opportunity</button></div>
+  </div>
+</section>
+
+<section class="section" id="scouts" style="text-align:center">
+  <h2>Built for players, scouts and academies</h2><p class="muted" style="max-width:650px;margin:10px auto 25px">Players build their football CV. Scouts discover talent. Academies can showcase opportunities and connect with players.</p>
+  <button class="btn primary" onclick="openModal('scout')">Create Scout Account</button>
+</section>
+
+<footer class="footer"><div><div class="logo" style="color:#62d69f">Footahub ⚽</div><p>Give emerging football talent a digital stage.</p></div><div><b>Prototype</b><p>Players • Scouts • Opportunities</p></div></footer>
+
+<div class="modal" id="modal"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+
+<script>
+function openModal(type){
+ const content={
+ register:`<h2>Create Player Profile</h2><p class="muted">Build your football CV and showcase your talent.</p><div class="form-grid"><input placeholder="Full name"><input placeholder="Date of birth"><select><option>Position</option><option>Goalkeeper</option><option>Defender</option><option>Midfielder</option><option>Forward</option></select><select><option>Preferred foot</option><option>Right</option><option>Left</option><option>Both</option></select><input placeholder="County / City"><input placeholder="Club / Academy"><input placeholder="Height"><input placeholder="Phone or email"><textarea class="full" style="padding:12px;border:1px solid #d5ddd8;border-radius:9px;min-height:100px" placeholder="Tell scouts about yourself"></textarea></div><div class="notice">For players under 18, add an appropriate parent/guardian consent process before launching publicly.</div><button class="btn primary" style="margin-top:16px" onclick="alert('Prototype only — connect this form to Django.')">Create Profile</button>`,
+ contact:`<h2>Contact Player</h2><p class="muted">Send a message through the platform rather than exposing personal contact details publicly.</p><textarea style="width:100%;margin-top:18px;min-height:130px;padding:12px;border:1px solid #d5ddd8;border-radius:9px" placeholder="Write your message..."></textarea><button class="btn primary" style="margin-top:14px" onclick="alert('Prototype message sent.')">Send Message</button>`,
+ scout:`<h2>Create Scout Account</h2><p class="muted">Search, shortlist and contact players.</p><div class="form-grid"><input placeholder="Scout name"><input placeholder="Organization"><input placeholder="Email"><input placeholder="Phone"><input class="full" placeholder="Country / Region"></div><button class="btn primary" style="margin-top:16px" onclick="alert('Prototype only — connect to Django authentication.')">Create Scout Account</button>`,
+ opportunity:`<h2>Post an Opportunity</h2><div class("form-grid")?><input placeholder("Opportunity title")?><input placeholder("Organization")?><input placeholder("Location")?><input placeholder("Age group")?><input class("full")? placeholder("Application deadline")?><textarea class("full")? style("padding:12px;border:1px solid #d5ddd8;border-radius:9px;min-height:100px")? placeholder("Description")?></textarea></div><button class("btn primary")? style("margin-top:16px")? onclick("alert('Prototype only — save opportunities in your Django database.')")?>Publish</button>?
+ apply:`<h2>Opportunity Details</h2><p><b>U18 Academy Trials</b></p><p class="muted" style="margin-top:8px">This prototype screen can later contain venue, date, requirements, application deadline and organizer verification.</p><button class="btn primary" style="margin-top:16px" onclick="alert('Application submitted in prototype.')">Apply</button>`
+ };
+ document.getElementById('modalContent').innerHTML=content[type]||content.register;
+ document.getElementById('modal').classList.add('active');
+}
+function closeModal(){document.getElementById('modal').classList.remove('active')}
+function openProfile(name){openModal('register');document.getElementById('modalContent').innerHTML=`<h2>${name}</h2><p class="muted">Player profile prototype</p><div class="video" style="margin-top:18px"><div class="play">▶</div></div><h3 style="margin-top:18px">Football CV</h3><p class="muted">Position • Club • Age • Preferred foot • Statistics • Achievements</p><button class="btn primary" style="margin-top:15px" onclick="openModal('contact')">Contact Player</button>`}
+function filterPlayers(){
+ const s=document.getElementById('search').value.toLowerCase(), p=document.getElementById('pos').value, l=document.getElementById('location').value;
+ document.querySelectorAll('.player-card').forEach(c=>{
+  const ok=(!s||c.dataset.name.toLowerCase().includes(s)||c.textContent.toLowerCase().includes(s))&&(!p||c.dataset.pos===p)&&(!l||c.dataset.location===l);
+  c.style.display=ok?'block':'none';
+ });
+}
+window.onclick=e=>{if(e.target.id==='modal')closeModal()}
+</script>
+</body>
+</html>
